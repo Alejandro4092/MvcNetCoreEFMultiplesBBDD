@@ -7,9 +7,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddControllersWithViews();
-builder.Services.AddTransient<RepositoryEmpleado>();
-string connectionString = builder.Configuration.GetConnectionString("SqlOracleHospital");
-builder.Services.AddDbContext<HospitalContext>(options => options.UseOracle(connectionString));
+builder.Services.AddTransient<IRepositoryEmpleados,RepositoryEmpleadosMySQL>();
+//builder.Services.AddTransient<IRepositoryEmpleados, RepositoryEmpleadosSQLServer>();
+string connectionString = builder.Configuration.GetConnectionString("SqlMySQLHospital");
+//string connectionString = builder.Configuration.GetConnectionString("SqlHospital");
+builder.Services.AddDbContext<HospitalContext>(options => options.UseMySQL(connectionString));
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

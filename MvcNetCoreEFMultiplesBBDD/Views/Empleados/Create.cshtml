@@ -1,0 +1,56 @@
+@model MvcNetCoreEFMultiplesBBDD.Models.EmpleadoInsert
+
+@{
+    ViewData["Title"] = "Crear Empleado";
+}
+
+<h2>Crear Nuevo Empleado</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div class="form-group mb-3">
+                <label asp-for="Apellido" class="form-label"></label>
+                <input asp-for="Apellido" class="form-control" />
+                <span asp-validation-for="Apellido" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Oficio" class="form-label"></label>
+                <input asp-for="Oficio" class="form-control" />
+                <span asp-validation-for="Oficio" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Director" class="form-label"></label>
+                <input asp-for="Director" class="form-control" type="number" />
+                <span asp-validation-for="Director" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Salario" class="form-label"></label>
+                <input asp-for="Salario" class="form-control" type="number" />
+                <span asp-validation-for="Salario" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Comision" class="form-label"></label>
+                <input asp-for="Comision" class="form-control" type="number" />
+                <span asp-validation-for="Comision" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="NombreDepartamento" class="form-label"></label>
+                <input asp-for="NombreDepartamento" class="form-control" />
+                <span asp-validation-for="NombreDepartamento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-4">
+                <button type="submit" class="btn btn-primary">Crear</button>
+                <a asp-action="Index" class="btn btn-secondary">Volver al listado</a>
+            </div>
+        </form>
+    </div>
+</div>
